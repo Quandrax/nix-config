@@ -40,7 +40,7 @@
 
   imports = [
     ../modules/desktop
-    ../modules/editor.nix
+    ../modules/editor
     ../modules/firefox.nix
     ../modules/programs.nix
     ../modules/rofi.nix

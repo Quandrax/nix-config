@@ -15,7 +15,7 @@
       devShells."x86_64-linux".default = pkgs.mkShell rec {
         buildInputs = [
           pkgs.zig
-          pkgs.zls
+          pkgs.zigscient
         ];
         LD_LIBRARY_PATH = nixpkgs.lib.makeLibraryPath buildInputs;
       };

@@ -1,0 +1,24 @@
+[language-server.zigscient]
+command = "zigscient"
+
+
+[[language]]
+name = "nix"
+auto-format = true
+formatter = { command = "nixfmt" }
+
+[[language]]
+name = "c"
+auto-format = true
+formatter = { command = "clang-format", args = [ "-style=Microsoft" ] }
+
+[[language]]
+name = "cpp"
+auto-format = true
+formatter = { command = "clang-format", args = [ "-style=Microsoft" ] }
+
+[[language]]
+name = "zig"
+auto-format = true
+language-servers = [ "zigscient" ]
+

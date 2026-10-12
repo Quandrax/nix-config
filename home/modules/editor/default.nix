@@ -59,33 +59,7 @@
       };
     };
 
-    languages.language = [
-      {
-        name = "nix";
-        auto-format = true;
-        formatter = {
-          command = "nixfmt";
-        };
-      }
-
-      {
-        name = "c";
-        auto-format = true;
-        formatter = {
-          command = "clang-format";
-          args = [ "-style=Microsoft" ];
-        };
-      }
-
-      {
-        name = "cpp";
-        auto-format = true;
-        formatter = {
-          command = "clang-format";
-          args = [ "-style=Microsoft" ];
-        };
-      }
-    ];
+    languages = fromTOML (builtins.readFile ./languages.toml);
 
     extraPackages = [
       pkgs.nixd
