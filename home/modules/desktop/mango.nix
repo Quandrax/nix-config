@@ -12,9 +12,11 @@
     # I will migrate one day
     # settings =
     extraConfig = ''
-      borderpx=2
-      focuscolor=0x00ff99ee
-      maximizescreencolor=0xf9f9f9cc
+      xwayland_persistence = 0
+
+      border_px=2
+      focus_color=0x00ff99ee
+      maximized_screen_color=0xf9f9f9cc
 
       border_radius=8
       enable_hotarea=0

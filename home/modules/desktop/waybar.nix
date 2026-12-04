@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ pkgs-unstable, ... }:
 
 {
   programs.waybar = {
@@ -9,7 +9,7 @@
     # https://github.com/mangowm/mango/commit/e835ca08d054960290524b314803772ebb1353a2
     systemd.targets = [ "graphical-session.target" ];
 
-    package = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = pkgs-unstable.waybar;
 
     settings = {
       mainBar = {
@@ -26,7 +26,13 @@
         "mango/workspaces" = {
           on-click = "activate";
           format = "";
-          hide-empty = true;
+          hide-empty = false;
+          tag-filter = [
+            1
+            2
+            3
+            4
+          ];
         };
 
         modules-right = [
