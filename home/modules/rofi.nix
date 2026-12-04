@@ -8,7 +8,7 @@
     {
       enable = true;
 
-      extraConfig = {
+      settings = {
         show-icons = true;
         display-drun = " Applications";
         drun-display-format = "{name}";

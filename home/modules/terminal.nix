@@ -8,6 +8,8 @@
         max_results = 200;
       };
     };
+    # remove if update state version
+    loadSessionVariables = true;
     enable = true;
   };
 

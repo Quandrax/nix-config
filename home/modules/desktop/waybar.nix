@@ -1,4 +1,4 @@
-{ pkgs-unstable, ... }:
+{ ... }:
 
 {
   programs.waybar = {
@@ -8,8 +8,6 @@
     # mango will auto activate graphical-session.
     # https://github.com/mangowm/mango/commit/e835ca08d054960290524b314803772ebb1353a2
     systemd.targets = [ "graphical-session.target" ];
-
-    package = pkgs-unstable.waybar;
 
     settings = {
       mainBar = {
