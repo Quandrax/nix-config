@@ -1,5 +1,31 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  toml = pkgs.formats.toml { };
+  tuigreetCfg = toml.generate "config.toml" {
+    display = {
+      show_time = true;
+      issue = true;
+    };
 
+    user_menu = {
+      enabled = true;
+    };
+
+    secret = {
+      mode = "hidden";
+    };
+
+    sessions = {
+      sessions_dirs = [ "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions" ];
+      xsessions_dirs = [ "${config.services.displayManager.sessionData.desktops}/share/xsessions" ];
+    };
+  };
+in
 {
   boot.loader = {
     limine = {
@@ -21,12 +47,7 @@
   services.greetd = {
     settings = {
       default_session = {
-        command = ''
-          ${pkgs.tuigreet}/bin/tuigreet \
-          --time --user-menu --asterisks \
-          --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions \
-          --xsessions ${config.services.displayManager.sessionData.desktops}/share/xsessions
-        '';
+        command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --config ${tuigreetCfg}";
         user = "greeter";
       };
     };
